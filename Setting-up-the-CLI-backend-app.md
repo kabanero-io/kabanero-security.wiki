@@ -33,7 +33,9 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 
     (note: In the future this may be performed automatically by the install script)
     * Create a kube secret to old the key  
+
         `oc create secret aesencryptionkey --from-literal=AESEncryptionKey=my_secret_key`
+
         (note: replace my_secret_key with a randomly generated unique value)
  
 
