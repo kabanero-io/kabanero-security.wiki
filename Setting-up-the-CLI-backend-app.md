@@ -23,5 +23,19 @@ Configuring the teams:
         * Example:  For the team myproject-admins@org to be in the admin and operator groups, and the team "test team@XYZ" to be in the operator group, specify two environment variables:
             * teamsInGroup_admin="myproject-admins@org"
             * teamsInGroup_operators="myproject-admins@org,test team@org"
+ 
+   * Define the environment variables using a config map, for example:
+        * oc create configmap role-config --from-literal=teamsInGroup_admin=myproject-admins@org
+        * update deployment.yaml to consume the environment variable.
+        ```
+        spec:
+      containers:
+        - env:
+            - name: groupsForTeam_test_roles_all_ibmers
+              valueFrom:
+                configMapKeyRef:
+                  key: groupsForTeam_test_roles_all_ibmers
+                  name: role-config
+        ```
 
   
