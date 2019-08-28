@@ -29,12 +29,13 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 
    - create a kube secret
    - edit deployment.yaml to include it (how does Todd find deployment.yaml???)
-   - todo: have the script generate a random secret per install so todd doesn't need to do this see: https://github.com/kabanero-io/kabanero-operator/issues/136
    - create a kube secret to hold the key  
 
         `oc create secret aesencryptionkey --from-literal=AESEncryptionKey=my_secret_key`
 
         (note: replace my_secret_key with a randomly generated unique value)
+  
+    - todo: have the script generate a random secret per install so todd doesn't need to do this see: https://github.com/kabanero-io/kabanero-operator/issues/136
  
 
  Update deployment.yaml to consume the secret and the configmap for group mapping.
