@@ -38,7 +38,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
  - note: have the script generate a random secret per install so todd doesn't need to do this see: https://github.com/kabanero-io/kabanero-operator/issues/136
  
 
-#### Update and then deployment.yaml 
+#### Update and then deploy deployment.yaml for Kabanero instance
 
 - to consume the secret and the configmap for group mapping.
 
