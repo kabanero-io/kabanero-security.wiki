@@ -26,23 +26,15 @@ Configuring the teams:
  
    * Define the environment variables using a config map, for example:
         * `oc create configmap role-config --from-literal=teamsInGroup_admin=myproject-admins@org`
-        * update deployment.yaml to consume the environment variable.
-        ```
-        spec:
-          containers:
-          - env:
-            - name: teamsInGroup_admin
-              valueFrom:
-                configMapKeyRef:
-                  key: teamsInGroup_admin
-                  name: role-config
-        ```
+      
 
  Configure AES Encryption key: 
     * (In the future this may be performed automatically by the install script.)
     * Create a kube secret to old the key  
         * `oc create secret AESEncryptionKey --from-literal=AESEncryptionKey=my_secret_key`
-        * update deployment.yaml to consume the secret.
+ 
+
+ Update deployment.yaml to consume the secret and the configmap for group mapping.
 
         ```
         spec:
@@ -53,6 +45,16 @@ Configuring the teams:
                 secretKeyRef:
                   key: AESEncryptionKey
                   name: key-config
+            - name: teamsInGroup_admin
+              valueFrom:
+                configMapKeyRef:
+                  key: teamsInGroup_admin
+                  name: role-config
+            - name: teamsInGroup_operators
+              valueFrom:
+                configMapKeyRef:
+                  key: teamsInGroup_operators
+                  name: role-config
         ```
 
 
