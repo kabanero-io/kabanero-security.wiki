@@ -39,7 +39,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 
  * Customize the GitHub URL
    *  If using a private GitHub server, use a config map to set the environment variable github_api_url. For example, github_api_url=https://api.github.mycompany.com
-   *  The docker image will need to be modified to store the private server's public TLS key.  
+   *  The docker image will need to be modified to store the private server's public TLS key. Fixing this in https://github.com/kabanero-io/kabanero-security/issues/20 
  
 
  Update deployment.yaml to consume the secret and the configmap for group mapping.
