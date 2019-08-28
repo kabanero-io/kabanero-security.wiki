@@ -20,13 +20,8 @@ Configuring the teams:
              * A name of teamsInGroup_(group name) 
              * A value of a comma separated list of teams.
         * Be sure to use the fully qualified name, i.e. "team name and-id@org"    
-        * Example:  For the team all-ibmers@IBM to be in the admin and operator groups, and the team "test team@XYZ" to be in the operator group, specify two environment variables:
-            * teamsInGroup_admin="all-ibmers@IBM"
-            * teamsInGroup_operators="all-ibmers@IBM,test team@XYZ"
+        * Example:  For the team myproject-admins@org to be in the admin and operator groups, and the team "test team@XYZ" to be in the operator group, specify two environment variables:
+            * teamsInGroup_admin="myproject-admins@org"
+            * teamsInGroup_operators="myproject-admins@org,test team@org"
 
-    * Old, deprecated way to map GitHub teams to security groups, not recommended:
-        * You'll define environment variables with a name of groupsForTeam_(team name) 
-           and a value being a comma separated list of groups.
-        * Be sure to use the fully qualified name, i.e. team_name@org.
-        * If your team name contains any nonalphanumeric characters, replace them with an underscore (_).
-        * Example:  For the team all-ibmers@IBM to be in the admin and operator groups, specify  groupsForTeam_all_ibmers_IBM=operator,admin
+  
