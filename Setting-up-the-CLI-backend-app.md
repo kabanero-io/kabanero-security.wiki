@@ -12,7 +12,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 #### Map GitHub teams to security groups.
 * A user must be a member of at least one github team, or login will fail. 
 * Define environment variables in this format: 
-     * The name of `teamsInGroup_admin` (admin is the role name protecting all Kabanero microservice endpoints). This `teamsInGroup_admin` is a required key name in the configMap, it should not be altered.
+     * The name of `teamsInGroup_admin` (admin is the role name protecting all Kabanero microservice endpoints). `teamsInGroup_admin` is a required key name in the configMap, it should not be altered.
      * A value of a comma separated list of teams.
 * Be sure to use the fully qualified name, i.e. "github-team-name@org"    
 * Example:  For the team myproject-admins@org to be in the admin and operator groups, and the team "test-team@org" to be in the operator group, specify two environment variables:
