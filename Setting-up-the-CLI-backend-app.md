@@ -10,6 +10,8 @@ Configure AES encryption key:
    - edit deployment.yaml to include it (how does Todd find deployment.yaml???)
    - todo: have the script generate a random secret per install so todd doesn't need to do this.
 
+If not using github.com, customize the GitHub URL
+
 Configuring the teams:
 
     * Map GitHub teams to security groups. 
@@ -33,6 +35,10 @@ Configuring the teams:
     * Create a kube secret to old the key  
         * `oc create secret aesencryptionkey --from-literal=AESEncryptionKey=my_secret_key`
         (note: please replace my_secret_key with a randomly generated unique value)
+
+ Customize the GitHub URL
+   *  If using a private GitHub server, use a config map to set the environment variable github_api_url. For example, github_api_url=https://api.github.mycompany.com
+   *  The docker image will need to be modified to store the private server's public TLS key.  
  
 
  Update deployment.yaml to consume the secret and the configmap for group mapping.
