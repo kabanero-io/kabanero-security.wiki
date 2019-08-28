@@ -29,8 +29,8 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 
    - create a kube secret
    - edit deployment.yaml to include it, either (modify yaml as per below and apply):
-      - OKD console->applications->deployments->Kab microservice instance->configuration tab->actions-Edit yaml
-      - kubectl get pods kab_pod_instance -o yaml
+      - OKD console->applications->deployments->Kab microservice instance->configuration tab->actions-Edit yaml, edit and save
+      - kubectl get pods kab_pod_instance -o yaml . (modify and apply)
      
    - create a kube secret to hold the key  
 
