@@ -18,7 +18,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 * Example:  For the team myproject-admins@org to be in the admin and operator groups, and the team "test-team@org" to be in the operator group, specify two environment variables:
          
     `teamsInGroup_admin="myproject-admins@org"`
-     (future: `teamsInGroup_operators="test-team@org"`)
+     (future: `teamsInGroup_operators="test-team@org,myproject-admins@org"`)
  
 * Define the environment variables using a config map, for example:
     
