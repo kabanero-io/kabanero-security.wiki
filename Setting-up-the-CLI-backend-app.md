@@ -43,6 +43,7 @@ Configuring the teams:
     * Create a kube secret to old the key  
         * `oc create secret AESEncryptionKey --from-literal=AESEncryptionKey=my_secret_key`
         * update deployment.yaml to consume the secret.
+
         ```
         spec:
           containers:
