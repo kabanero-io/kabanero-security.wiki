@@ -15,7 +15,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 * Define environment variables in this format: 
      * A name of `teamsInGroup_(group name)`
      * A value of a comma separated list of teams.
-* Be sure to use the fully qualified name, i.e. "team name and-id@org"    
+* Be sure to use the fully qualified name, i.e. "team name@org"    
 * Example:  For the team myproject-admins@org to be in the admin and operator groups, and the team "test team@XYZ" to be in the operator group, specify two environment variables:
          
     `teamsInGroup_admin="myproject-admins@org"`
