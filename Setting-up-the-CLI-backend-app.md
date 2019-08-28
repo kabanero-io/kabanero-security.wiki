@@ -29,9 +29,8 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 
    - create a kube secret
    - edit deployment.yaml to include it (how does Todd find deployment.yaml???)
-   - todo: have the script generate a random secret per install so todd doesn't need to do this.
+   - todo: have the script generate a random secret per install so todd doesn't need to do this see: https://github.com/kabanero-io/kabanero-operator/issues/136
 
-    (note: In the future this may be performed automatically by the install script)
     * Create a kube secret to old the key  
 
         `oc create secret aesencryptionkey --from-literal=AESEncryptionKey=my_secret_key`
