@@ -13,7 +13,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 * define environment variables that specify what security groups each team is in
 * A user must be a member of at least one defined team, or login will fail. 
 * Define environment variables in this format: 
-     * A name of `teamsInGroup_admin` (admin is role name protecting all Kabanero microservice endpoints)
+     * The name of `teamsInGroup_admin` (admin is the role name protecting all Kabanero microservice endpoints). This is `teamsInGroup_admin` is required key name in the configMap, it should not be altered.
      * A value of a comma separated list of teams.
 * Be sure to use the fully qualified name, i.e. "github-team-name@org"    
 * Example:  For the team myproject-admins@org to be in the admin and operator groups, and the team "test-team@org" to be in the operator group, specify two environment variables:
