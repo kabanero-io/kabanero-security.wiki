@@ -63,8 +63,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
                 configMapKeyRef:
                   key: teamsInGroup_operators
                   name: role-config
-
-- Deploy yaml into Kabanero instance through apply or the OKD console        
+       
 
 #### Customize the GitHub URL
    *  If using a private GitHub server, use a config map to set the environment variable github_api_url. For example, github_api_url=https://api.github.mycompany.com
