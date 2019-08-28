@@ -31,7 +31,8 @@ Configuring the teams:
  Configure AES Encryption key: 
     * (In the future this may be performed automatically by the install script.)
     * Create a kube secret to old the key  
-        * `oc create secret AESEncryptionKey --from-literal=AESEncryptionKey=my_secret_key`
+        * `oc create secret aesencryptionkey --from-literal=AESEncryptionKey=my_secret_key`
+        (note: please replace my_secret_key with a randomly generated unique value)
  
 
  Update deployment.yaml to consume the secret and the configmap for group mapping.
@@ -44,7 +45,7 @@ Configuring the teams:
               valueFrom:
                 secretKeyRef:
                   key: AESEncryptionKey
-                  name: key-config
+                  name: aesencryptionkey
             - name: teamsInGroup_admin
               valueFrom:
                 configMapKeyRef:
