@@ -38,4 +38,20 @@ Configuring the teams:
                   name: role-config
         ```
 
-  
+ Configure AES Encryption key: 
+    * (In the future this may be performed automatically by the install script.)
+    * Create a kube secret to old the key  
+        * `oc create secret AESEncryptionKey --from-literal=AESEncryptionKey=my_secret_key`
+        * update deployment.yaml to consume the secret.
+        ```
+        spec:
+          containers:
+          - env:
+            - name: AESEncryptionKey
+              valueFrom:
+                secretKeyRef:
+                  key: AESEncryptionKey
+                  name: key-config
+        ```
+
+
