@@ -28,10 +28,10 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 #### Configure AES Encryption key: 
 
    - create a kube secret
-   - edit deployment.yaml to include it, either
-    - OKD console->applications->deployments->Kab microservice instance->configuration tab->actions-Edit yaml
-    - kubectl get pods kab_pod_instance -o yaml
-       - modify yaml as per below and apply 
+   - edit deployment.yaml to include it, either:
+      - OKD console->applications->deployments->Kab microservice instance->configuration tab->actions-Edit yaml
+      - kubectl get pods kab_pod_instance -o yaml
+         - modify yaml as per below and apply 
      
    - create a kube secret to hold the key  
 
