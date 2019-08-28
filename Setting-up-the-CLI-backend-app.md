@@ -25,16 +25,16 @@ Configuring the teams:
             * teamsInGroup_operators="myproject-admins@org,test team@org"
  
    * Define the environment variables using a config map, for example:
-        * oc create configmap role-config --from-literal=teamsInGroup_admin=myproject-admins@org
+        * `oc create configmap role-config --from-literal=teamsInGroup_admin=myproject-admins@org`
         * update deployment.yaml to consume the environment variable.
         ```
         spec:
-      containers:
-        - env:
-            - name: groupsForTeam_test_roles_all_ibmers
+          containers:
+          - env:
+            - name: teamsInGroup_admin
               valueFrom:
                 configMapKeyRef:
-                  key: groupsForTeam_test_roles_all_ibmers
+                  key: teamsInGroup_admin
                   name: role-config
         ```
 
