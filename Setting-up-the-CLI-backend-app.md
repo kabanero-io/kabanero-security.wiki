@@ -28,7 +28,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 #### Configure AES Encryption key: 
 
    - create a kube secret
-   - edit deployment.yaml to include it, either (modify yaml as per below and apply):
+   - edit deployment.yaml to include it, two methods (modify yaml as per below and apply):
       - OKD console->applications->deployments->Kab microservice instance->configuration tab->actions-Edit yaml, edit and save
       - kubectl get pods kab_pod_instance -o yaml  (modify and apply)
      
