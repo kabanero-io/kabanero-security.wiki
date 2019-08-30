@@ -10,7 +10,12 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
 #### Set up GitHub teams for your organization as described [here](https://help.github.com/en/articles/organizing-members-into-teams)
 
 #### Map GitHub teams to security groups.
+
+
 * A user must be a member of at least one github team, or login will fail. 
+
+`Note: this is a temporary workaround.  In particular, rather than configmap it is likely that the github team will be added to the Kabanero Operator config.`
+
 * Define environment variables in this format: 
      * The name of `teamsInGroup_admin` (admin is the role name protecting all Kabanero microservice endpoints). `teamsInGroup_admin` is a required key name in the configMap, it should not be altered.
      * A value of a comma separated list of teams.
@@ -39,6 +44,8 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
  
 
 #### Update deployment.yaml for Kabanero instance
+`Note: this is a temporary workaround.  In particular, rather than configmap it is likely that the github team will be added to the Kabanero Operator config.
+If you follow the approach below (configmap) it is likely that at pod restart the Kabanero Operator will reset back to previous config and wipe out your changes`
 
   - edit deployment.yaml to include it, two methods (modify yaml as per below and apply):
       - OKD console->applications->deployments->Kab microservice instance->configuration tab->actions->Edit yaml, edit and save
