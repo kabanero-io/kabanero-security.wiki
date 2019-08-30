@@ -34,8 +34,8 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
         (note: replace my_secret_key with a randomly generated unique value)
 
   - This key is used to encrypt github personal access tokens and passwords and to sign the JWT's.
-  
- - note: have the script generate a random secret per install so todd doesn't need to do this see: https://github.com/kabanero-io/kabanero-operator/issues/136
+ - Currently the command-line-service pod generates a random secret at startup.  If the pod is restarted the secret will change and all encrypted artifacts will be invalid.    
+ - note: see issue for follow-on work:   https://github.com/kabanero-io/kabanero-operator/issues/136
  
 
 #### Update deployment.yaml for Kabanero instance
