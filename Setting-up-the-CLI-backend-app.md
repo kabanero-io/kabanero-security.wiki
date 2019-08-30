@@ -32,6 +32,8 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
         `oc create secret aesencryptionkey --from-literal=AESEncryptionKey=my_secret_key`
 
         (note: replace my_secret_key with a randomly generated unique value)
+
+  - This key is used to encrypt github personal access tokens and passwords and to sign the JWT's.
   
  - note: have the script generate a random secret per install so todd doesn't need to do this see: https://github.com/kabanero-io/kabanero-operator/issues/136
  
