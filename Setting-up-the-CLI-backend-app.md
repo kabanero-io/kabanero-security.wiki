@@ -67,7 +67,7 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
                   name: role-config
        
 
-#### Customize the GitHub URL
+#### Customize the GitHub Server API URL
    *  If using a private GitHub server, use a config map to set the environment variable github_api_url. For example, github_api_url=https://api.github.mycompany.com
 By default  the github_api_url is https://api.github.com
  
