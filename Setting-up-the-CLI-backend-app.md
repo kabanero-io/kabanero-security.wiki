@@ -1,18 +1,23 @@
 
-In order to login and use the Kabanero CLI, you must create a Github Team, add team members, and map the team to your Kabanero Instance,
+In order to login and use the Kabanero CLI you must create a Github Team, add team members, and map the team to your Kabanero Instance.
 
 ### Before you Begin:
-Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripted-kabanero-foundation-setup.html
+* Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripted-kabanero-foundation-setup.html
+
+* Create or choose a Github Organization for which you are an Owner.   Your Kabanero Instance will be scoped to this organization.
 
 
 ### Procedure to set up the Kabanero command-line-service:
 
-#### Set up GitHub teams for your organization as described [here](https://help.github.com/en/articles/organizing-members-into-teams)
+#### 1. Set up GitHub teams for your organization 
 
-#### Map GitHub teams to security groups.
+* A user must be a member of at least one github team, or login will fail.
+* Setup a github team in your organization as described [here](https://help.github.com/en/articles/organizing-members-into-teams)
 
+#### 2. Map GitHub teams to security groups.
 
-* A user must be a member of at least one github team, or login will fail. 
+`9/8/2019 - I think this next part is already done in the Kabanero Operator.  Need to confirm.`
+ 
 
 `Note: this is a temporary workaround.  In particular, rather than configmap it is likely that the github team will be added to the Kabanero Operator config.`
 
@@ -30,7 +35,9 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
     `oc create configmap role-config --from-literal=teamsInGroup_admin=myproject-admins@org`
       
 
-#### Configure AES Encryption key: 
+#### 3. Configure AES Encryption key: 
+
+`9/8/2019 - I think this next part is already done automatically in the Kabanero Operator.  Need to confirm.`
 
   - create a kube secret to hold the key  
 
@@ -43,7 +50,11 @@ Install the Kabanero operator. See https://kabanero.io/docs/ref/general/#scripte
  - note: see issue for follow-on work:   https://github.com/kabanero-io/kabanero-operator/issues/136
  
 
-#### Update deployment.yaml for Kabanero instance
+#### 4. Update deployment.yaml for Kabanero instance
+
+
+`9/8/2019 - I think this next part is already done in the Kabanero Operator.  Need to confirm.`
+
 `Note: this is a temporary workaround.  In particular, rather than configmap it is likely that the github team will be added to the Kabanero Operator config.
 If you follow the approach below (configmap) it is likely that at pod restart the Kabanero Operator will reset back to previous config and wipe out your changes`
 
@@ -74,7 +85,9 @@ If you follow the approach below (configmap) it is likely that at pod restart th
                   name: role-config
        
 
-#### Customize the GitHub Server API URL
+#### 5. Customize the GitHub Server API URL
+
+`9/8/2019 - I think this next part still needs to be  done in the Kabanero Operator.  Need to confirm.`
    *  If using a private GitHub server, use a config map to set the environment variable github_api_url. For example, github_api_url=https://api.github.mycompany.com
 By default  the github_api_url is https://api.github.com
  
