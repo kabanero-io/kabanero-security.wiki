@@ -1,3 +1,4 @@
+# Note: the official repository has moved to: https://github.com/icp4apps/kabanero-security
 
 In order to login and use the Kabanero CLI you must create a Github Team, add team members, and map the team to your Kabanero Instance.
 
