@@ -1,3 +1,5 @@
+# Note: the official repository has moved to: https://github.com/icp4apps/kabanero-security
+
 To build a new scanner image:
 - Get access to a Centos 8 or RHEL 8 machine
 - Install podman
